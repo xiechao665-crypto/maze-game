@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — a torch-lit maze</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="brand-lantern">◆</span> LANTERNFALL</div>
+  <div class="tagline">Carry the light down. Find the key. Reach the door before the dark does.</div>
+  <div id="score-box">Score <strong id="hud-score">0</strong></div>
+</header>
+
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="game" width="960" height="960" aria-label="Lanternfall maze. Use arrow keys or WASD to move, or click a cell to walk there."></canvas>
+
+    <div id="overlay-start" class="overlay">
+      <div class="panel">
+        <h1>Lanternfall</h1>
+        <p class="lede">Every level is a new maze, lit only by your lantern.
+          The map fills in as you explore — and the wisps learn the way too.</p>
+        <ul class="how">
+          <li><b>Move</b> — arrow keys / WASD, swipe, the pad, or <b>click a cell</b> to walk there</li>
+          <li><b>Key first</b> — from level 2 the EXIT door is chained; fetch the brass key</li>
+          <li><b>Mind the oil</b> — your torch shrinks as it burns; teal flasks refill it</li>
+          <li><b>Sun shards</b> — three per maze, worth points and stars</li>
+          <li><b>Wisps</b> — they hunt by corridor; a touch costs oil and knocks you back</li>
+          <li><b>Hint (H)</b> — a golden thread shows the way, three times per level</li>
+        </ul>
+        <button id="btn-start" class="big-btn">Light the lantern ▸</button>
+        <p class="fine">Enter to start · P pause · R restart · M mute</p>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <p>The dark waits with you.</p>
+        <button id="btn-resume" class="big-btn">Keep going ▸</button>
+      </div>
+    </div>
+
+    <div id="overlay-win" class="overlay hidden">
+      <div class="panel">
+        <h2 id="win-title">Level cleared!</h2>
+        <div id="win-stars" aria-label="stars">★★★</div>
+        <div id="win-stats"></div>
+        <button id="btn-next" class="big-btn">Descend deeper ▸</button>
+        <p class="fine">Enter for the next maze</p>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden" role="status"></div>
+  </section>
+
+  <aside id="side">
+    <div class="card" id="map-card">
+      <div class="card-title">Map <span id="map-pct">0% explored</span></div>
+      <canvas id="minimap" width="300" height="300" aria-label="Explored map"></canvas>
+      <div class="legend">
+        <span><i class="dot you"></i>You</span>
+        <span><i class="star">★</i>Exit</span>
+        <span><i class="dot key"></i>Key</span>
+        <span><i class="dot shard"></i>Shard</span>
+        <span><i class="dot wisp"></i>Wisp</span>
+      </div>
+    </div>
+
+    <div class="card" id="stats-card">
+      <div class="stat-grid">
+        <div><label>Level</label><strong id="hud-level">1 · Mossgate</strong></div>
+        <div><label>Time</label><strong id="hud-time">0:00.0</strong></div>
+        <div><label>Moves</label><strong id="hud-moves">0</strong></div>
+        <div><label>Best</label><strong id="hud-best">—</strong></div>
+        <div><label>Shards</label><strong id="hud-shards">◆ 0/3</strong></div>
+        <div><label>Key</label><strong id="hud-key">—</strong></div>
+      </div>
+      <label class="oil-label">Lantern oil <span id="hud-oil-pct">100%</span></label>
+      <div id="oil-track"><div id="oil-fill"></div></div>
+      <div class="btn-row">
+        <button id="btn-hint">Hint (H) · <span id="hud-hints">3</span></button>
+        <button id="btn-restart">Restart (R)</button>
+        <button id="btn-pause">Pause (P)</button>
+        <button id="btn-mute">Sound (M)</button>
+      </div>
+    </div>
+
+    <div class="card" id="pad-card">
+      <div id="pad" aria-label="Direction pad">
+        <span></span><button data-dir="north" aria-label="North">▲</button><span></span>
+        <button data-dir="west" aria-label="West">◀</button><span class="pad-core">◆</span><button data-dir="east" aria-label="East">▶</button>
+        <span></span><button data-dir="south" aria-label="South">▼</button><span></span>
+      </div>
+      <p class="fine">Arrows / WASD · click a cell to walk · swipe works too</p>
+    </div>
+  </aside>
+</main>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
